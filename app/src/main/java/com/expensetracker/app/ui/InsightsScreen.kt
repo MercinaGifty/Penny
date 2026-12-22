@@ -62,18 +62,6 @@ private data class MerchantTotal(
     val count: Int
 )
 
-private val ChartPalette = listOf(
-    Color(0xFF8B5CF6), // Violet
-    Color(0xFF6366F1), // Indigo
-    Color(0xFF34D399), // Emerald
-    Color(0xFF38BDF8), // Sky
-    Color(0xFFFBBF24), // Amber
-    Color(0xFFF472B6), // Pink
-    Color(0xFFFB7185), // Rose
-    Color(0xFFA78BFA), // Soft Violet
-    Color(0xFF94A3B8)  // Slate
-)
-
 @Composable
 fun InsightsScreen(
     transactions: List<TransactionEntity>,
@@ -117,12 +105,12 @@ fun InsightsScreen(
             .entries
             .sortedByDescending { it.value }
 
-        grouped.mapIndexed { idx, (category, amount) ->
+        grouped.map { (category, amount) ->
             CategorySlice(
                 category = category,
                 amount = amount,
                 share = if (totalSpent > 0.0) (amount / totalSpent).toFloat().coerceIn(0f, 1f) else 0f,
-                color = ChartPalette[idx % ChartPalette.size]
+                color = ExpenseVisuals.categoryColor(category)
             )
         }
     }
@@ -524,6 +512,8 @@ private fun TopMerchantsCard(
                 HorizontalDivider(color = FintechColors.BorderSubtle.copy(alpha = 0.6f))
             }
             val ratio = if (maxAmount > 0.0) (item.amount / maxAmount).toFloat().coerceIn(0f, 1f) else 0f
+            val brand = ExpenseVisuals.detectBrand(item.merchant)
+            val barColor = brand?.accentColor ?: FintechColors.VioletBright
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -531,14 +521,23 @@ private fun TopMerchantsCard(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                        Text(
-                            text = item.merchant,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = FintechColors.TextPrimary,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = item.merchant,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = FintechColors.TextPrimary,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                            if (brand != null) {
+                                BrandLogoBadge(brand = brand)
+                            }
+                        }
                         Text(
                             text = if (item.count == 1) "1 transaction" else "${item.count} transactions",
                             style = MaterialTheme.typography.labelSmall,
@@ -548,13 +547,13 @@ private fun TopMerchantsCard(
                     Text(
                         text = formatCurrency(item.amount),
                         style = MaterialTheme.typography.labelLarge,
-                        color = FintechColors.TextPrimary,
+                        color = brand?.accentColor ?: FintechColors.TextPrimary,
                         fontWeight = FontWeight.Bold
                     )
                 }
                 LinearProgressIndicator(
                     progress = { ratio },
-                    color = FintechColors.VioletBright,
+                    color = barColor,
                     trackColor = FintechColors.SurfaceElevated,
                     modifier = Modifier
                         .fillMaxWidth()

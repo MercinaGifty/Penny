@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -12,8 +13,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -341,7 +344,10 @@ private fun TransactionRow(
 ) {
     val isDebit = transaction.type == TransactionType.DEBIT
     val sign = if (isDebit) "-" else "+"
-    val amountColor = if (isDebit) FintechColors.Negative else FintechColors.Positive
+    val brand = ExpenseVisuals.detectBrand(transaction.merchant, transaction.sourceApp)
+    val categoryColor = ExpenseVisuals.categoryColor(transaction.category)
+    val accentColor = brand?.accentColor ?: categoryColor
+    val amountColor = if (isDebit) accentColor else FintechColors.Positive
     val origin = if (transaction.sourceApp.startsWith("manual")) "Manual" else "Auto"
     val cardLabel = linkedCard?.let { " • ${it.shortLabel()}" }.orEmpty()
 
@@ -350,7 +356,7 @@ private fun TransactionRow(
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
             .background(FintechColors.SurfaceCard)
-            .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(18.dp))
+            .border(1.dp, accentColor.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -360,19 +366,34 @@ private fun TransactionRow(
             modifier = Modifier
                 .weight(1f)
                 .padding(end = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            verticalArrangement = Arrangement.spacedBy(3.dp)
         ) {
-            Text(
-                text = transaction.merchant,
-                style = MaterialTheme.typography.titleSmall,
-                color = FintechColors.TextPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(9.dp)
+                        .clip(CircleShape)
+                        .background(categoryColor)
+                )
+                Text(
+                    text = transaction.merchant,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = FintechColors.TextPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                if (brand != null) {
+                    BrandLogoBadge(brand = brand)
+                }
+            }
             Text(
                 text = "${transaction.category} • $origin$cardLabel • ${formatTimestamp(transaction.timestampMillis)}",
                 style = MaterialTheme.typography.bodySmall,
-                color = FintechColors.TextSecondary,
+                color = if (isDebit) categoryColor else FintechColors.TextSecondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )

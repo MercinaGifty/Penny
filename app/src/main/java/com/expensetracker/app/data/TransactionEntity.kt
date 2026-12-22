@@ -11,9 +11,11 @@ object TransactionType {
 object TransactionCategories {
     val debit = listOf(
         "Food",
-        "Transport",
+        "Dressing",
+        "Beauty",
         "Shopping",
         "Groceries",
+        "Transport",
         "Bills",
         "Entertainment",
         "Health",
@@ -45,6 +47,8 @@ object TransactionCategories {
         } else {
             when {
                 listOf("swiggy", "zomato", "cafe", "coffee", "restaurant", "food", "pizza", "burger").any { text.contains(it) } -> "Food"
+                listOf("meesho", "myntra", "ajio", "zudio", "westside", "zara", "h&m", "dress", "shirt", "kurti", "saree", "fashion", "clothes", "clothing").any { text.contains(it) } -> "Dressing"
+                listOf("nykaa", "purplle", "purple", "sephora", "makeup", "skincare", "beauty", "cosmetic", "lipstick").any { text.contains(it) } -> "Beauty"
                 listOf("uber", "ola", "rapido", "metro", "fuel", "petrol", "diesel", "irctc", "train", "bus").any { text.contains(it) } -> "Transport"
                 listOf("blinkit", "zepto", "instamart", "bigbasket", "grocery", "supermarket", "dmart").any { text.contains(it) } -> "Groceries"
                 listOf("amazon", "flipkart", "myntra", "ajio", "meesho", "store", "mart").any { text.contains(it) } -> "Shopping"

@@ -561,34 +561,47 @@ private fun CardTransactionsDialog(
                 ) {
                     items(transactions, key = { it.id }) { tx ->
                         val isDebit = tx.type == TransactionType.DEBIT
+                        val brand = ExpenseVisuals.detectBrand(tx.merchant, tx.sourceApp)
+                        val categoryColor = ExpenseVisuals.categoryColor(tx.category)
+                        val accentColor = brand?.accentColor ?: categoryColor
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(FintechColors.SurfaceElevated)
+                                .border(0.8.dp, accentColor.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
                                 .clickable { onEditTransaction(tx) }
                                 .padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                                Text(
-                                    text = tx.merchant,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = FintechColors.TextPrimary,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Text(
+                                        text = tx.merchant,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = FintechColors.TextPrimary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f, fill = false)
+                                    )
+                                    if (brand != null) {
+                                        BrandLogoBadge(brand = brand)
+                                    }
+                                }
                                 Text(
                                     text = "${tx.category} • ${formatTimestamp(tx.timestampMillis)}",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = FintechColors.TextSecondary
+                                    color = if (isDebit) categoryColor else FintechColors.TextSecondary
                                 )
                             }
                             Text(
                                 text = "${if (isDebit) "-" else "+"}${formatCurrency(tx.amount)}",
                                 style = MaterialTheme.typography.labelLarge,
-                                color = if (isDebit) FintechColors.Negative else FintechColors.Positive,
+                                color = if (isDebit) accentColor else FintechColors.Positive,
                                 fontWeight = FontWeight.Bold
                             )
                         }

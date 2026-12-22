@@ -49,27 +49,28 @@ object FintechColors {
     val NegativeBg = Color(0xFF4A201E)
     val Warning = Color(0xFFFCD34D)
 
-    // Curated distinct fintech card gradients so every bank/account stands out clearly.
+    // Distinct warm fintech card gradients tuned to harmonize with the Pale Brown theme.
+    // Slot 0 uses Pale Sandal/Chameleon instead of bright purple so default cards blend gracefully.
     val CardGradients: List<List<Color>> = listOf(
-        listOf(Color(0xFF7C3AED), Color(0xFF4C1D95), Color(0xFF1E1B4B)), // 0: Violet (PhonePe)
-        listOf(Color(0xFFE11D48), Color(0xFF9F1239), Color(0xFF4C0519)), // 1: Ruby (Axis / Kotak)
-        listOf(Color(0xFF10B981), Color(0xFF047857), Color(0xFF064E3B)), // 2: Emerald (Google Pay)
-        listOf(Color(0xFFF59E0B), Color(0xFFB45309), Color(0xFF451A03)), // 3: Gold (IndusInd / PNB)
-        listOf(Color(0xFF06B6D4), Color(0xFF0369A1), Color(0xFF0C4A6E)), // 4: Cyan (SBI / Paytm)
-        listOf(Color(0xFF3B82F6), Color(0xFF1D4ED8), Color(0xFF0F172A)), // 5: Royal Blue (HDFC / Amex)
-        listOf(Color(0xFF52525B), Color(0xFF27272A), Color(0xFF09090B)), // 6: Charcoal (CRED / Metal)
-        listOf(Color(0xFFF97316), Color(0xFFC2410C), Color(0xFF431407))  // 7: Coral Orange (ICICI / BoB)
+        listOf(Color(0xFFD6B5A4), Color(0xFF9C7262), Color(0xFF4F382F)), // 0: Pale Sandal Chameleon
+        listOf(Color(0xFFD68C9E), Color(0xFF944F63), Color(0xFF4A222E)), // 1: Dusty Pale Pink (Axis / Kotak)
+        listOf(Color(0xFF6DA68C), Color(0xFF3F735D), Color(0xFF1E3B2F)), // 2: Soft Sage Emerald (Google Pay)
+        listOf(Color(0xFFD9A95E), Color(0xFF9E7030), Color(0xFF4A3314)), // 3: Warm Gold (IndusInd / PNB)
+        listOf(Color(0xFF6AA4B8), Color(0xFF3E6F82), Color(0xFF1E3842)), // 4: Dusty Cyan (SBI / Paytm)
+        listOf(Color(0xFF6A8BB8), Color(0xFF3D5A82), Color(0xFF1D2C42)), // 5: Muted Slate Blue (HDFC / Amex)
+        listOf(Color(0xFF6E655E), Color(0xFF403934), Color(0xFF1C1815)), // 6: Warm Charcoal (CRED / Metal)
+        listOf(Color(0xFFD9956A), Color(0xFF9E5F39), Color(0xFF4A2A17))  // 7: Soft Terracotta (ICICI / BoB)
     )
 
     val CardGradientNames: List<String> = listOf(
-        "Violet",
-        "Ruby",
-        "Emerald",
-        "Gold",
-        "Cyan",
-        "Blue",
+        "Pale Sandal",
+        "Pale Pink",
+        "Sage Green",
+        "Warm Gold",
+        "Dusty Cyan",
+        "Slate Blue",
         "Charcoal",
-        "Orange"
+        "Terracotta"
     )
 
     /**

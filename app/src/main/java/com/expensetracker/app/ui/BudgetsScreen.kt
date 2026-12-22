@@ -431,14 +431,26 @@ private fun BudgetCategoryCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(
-                text = budget.category,
-                style = MaterialTheme.typography.titleMedium,
-                color = FintechColors.TextPrimary,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.weight(1f)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(10.dp)
+                        .clip(CircleShape)
+                        .background(ExpenseVisuals.categoryColor(budget.category))
+                )
+                Text(
+                    text = budget.category,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = FintechColors.TextPrimary,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             Surface(color = badgeBg, shape = RoundedCornerShape(999.dp)) {
                 Text(
                     text = "$badgeText • $pct%",
