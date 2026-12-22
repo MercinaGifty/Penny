@@ -38,14 +38,11 @@ object FintechColors {
     val IndigoAccent = Color(0xFF775D42)    // Warm Umber secondary gradient
 
     val IconOnLight = Color(0xFF14100C)     // Crisp black icon on light inner boxes
-    val PalePeach = Color(0xFFE8C5B5)       // Google Pay light peach box color
-    val PalePeachBorder = Color(0xFFD6B5A4) // Subtle deeper peach border
-    val PalePeachTrack = Color(0xFFC49E8E)  // Progress track inside Pale Peach boxes
-    val TextOnPeach = Color(0xFF1E1610)     // High-contrast dark espresso text on peach
-    val TextOnPeachMuted = Color(0xFF4F3B2C)// Warm muted walnut text on peach
-    val TxGreenSurface = Color(0xFF1E3A2F)  // Soft forest green card surface for Transactions
-    val TxGreenBorder = Color(0xFF4D8A70)   // Crisp green outline for Transactions
-    val TxGreenAccent = Color(0xFF6EE7B7)   // Bright sage-emerald accent for Transactions
+    val PalePeach = Color(0xFFEEC5CA)       // Soft light pink-peach for cards, chips & highlights
+    val PalePeachBorder = Color(0xFFD9A9B0) // Subtle deeper pink-peach border
+    val PalePeachTrack = Color(0xFFC79CA2)  // Progress track inside light pink-peach boxes
+    val TextOnPeach = Color(0xFF1E1610)     // High-contrast dark espresso text on light pink
+    val TextOnPeachMuted = Color(0xFF4F3B2C)// Warm muted walnut text on light pink
 
     val TextPrimary = Color(0xFFF6F1EB)     // Warm off-white for readability on dark brown
     val TextSecondary = Color(0xFFD4C3B1)   // Exact lightest palette swatch (#D4C3B1)
@@ -109,8 +106,8 @@ private val PaleBrownColorScheme = darkColorScheme(
     onPrimaryContainer = FintechColors.TextPrimary,
     secondary = FintechColors.VioletPrimary,       // #987654
     onSecondary = FintechColors.TextPrimary,
-    secondaryContainer = FintechColors.SurfaceLightest,
-    onSecondaryContainer = FintechColors.IconOnLight,
+    secondaryContainer = FintechColors.PalePeach,  // Selected Debit / Credit / All FilterChips
+    onSecondaryContainer = FintechColors.TextOnPeach,
     background = FintechColors.BackgroundTop,
     onBackground = FintechColors.TextPrimary,
     surface = FintechColors.SurfaceCard,

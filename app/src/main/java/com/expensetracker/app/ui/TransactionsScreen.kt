@@ -126,14 +126,14 @@ fun TransactionsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(FintechColors.TxGreenSurface)
-                    .border(1.dp, FintechColors.TxGreenBorder, RoundedCornerShape(20.dp))
+                    .background(FintechColors.SurfaceCard)
+                    .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(20.dp))
                     .padding(16.dp)
             ) {
                 Text(
                     text = "Net Balance",
                     style = MaterialTheme.typography.labelMedium,
-                    color = FintechColors.TxGreenAccent
+                    color = FintechColors.TextSecondary
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
@@ -316,8 +316,8 @@ private fun SummaryMetricCard(
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(FintechColors.TxGreenSurface)
-            .border(1.dp, FintechColors.TxGreenBorder, RoundedCornerShape(18.dp))
+            .background(FintechColors.SurfaceCard)
+            .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(18.dp))
             .padding(14.dp)
     ) {
         Text(
@@ -347,6 +347,7 @@ private fun TransactionRow(
     val brand = ExpenseVisuals.detectBrand(transaction.merchant, transaction.sourceApp)
     val categoryColor = ExpenseVisuals.categoryColor(transaction.category)
     val accentColor = brand?.accentColor ?: categoryColor
+    val rowBackground = brand?.badgeBg ?: ExpenseVisuals.categorySurfaceColor(transaction.category)
     val amountColor = if (isDebit) accentColor else FintechColors.Positive
     val origin = if (transaction.sourceApp.startsWith("manual")) "Manual" else "Auto"
     val cardLabel = linkedCard?.let { " • ${it.shortLabel()}" }.orEmpty()
@@ -355,8 +356,8 @@ private fun TransactionRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(FintechColors.TxGreenSurface)
-            .border(1.dp, accentColor.copy(alpha = 0.65f), RoundedCornerShape(18.dp))
+            .background(rowBackground)
+            .border(1.dp, accentColor.copy(alpha = 0.6f), RoundedCornerShape(18.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,

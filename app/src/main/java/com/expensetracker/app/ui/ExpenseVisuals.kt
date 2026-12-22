@@ -34,11 +34,11 @@ object ExpenseVisuals {
 
     fun categoryColor(category: String): Color {
         return when (category.trim().lowercase()) {
-            "food" -> Color(0xFFF28C66)          // Warm terracotta coral
-            "dressing", "fashion", "clothes" -> Color(0xFFE8A0BF) // Soft dusty pink
+            "food" -> Color(0xFF6EE7B7)          // Green for Food (matches user preference)
+            "dressing", "fashion", "clothes" -> Color(0xFFF4A6C1) // Soft dusty pink
             "beauty", "skincare", "makeup" -> Color(0xFFDDA0DD)   // Soft blush mauve
             "shopping" -> Color(0xFFE6CFA8)      // Pale sandal champagne
-            "groceries" -> Color(0xFF8FBC8F)     // Sage green
+            "groceries" -> Color(0xFFA3D18E)     // Soft olive sage
             "transport", "travel" -> Color(0xFF8AB4D6) // Dusty sky blue
             "bills" -> Color(0xFFE4B363)         // Warm ochre amber
             "entertainment" -> Color(0xFFC9A0DC) // Muted lavender-rose
@@ -48,6 +48,29 @@ object ExpenseVisuals {
             "refund" -> Color(0xFF7DD3C8)        // Soft teal
             "cashback" -> Color(0xFFFDE68A)      // Pale gold
             else -> Color(0xFFD4C3B1)            // Light linen
+        }
+    }
+
+    /**
+     * Soft dark-tinted card background matching each expense category so every
+     * transaction type stands out distinctly against the dark brown screen.
+     */
+    fun categorySurfaceColor(category: String): Color {
+        return when (category.trim().lowercase()) {
+            "food" -> Color(0xFF1E3A2F)          // Deep forest green
+            "dressing", "fashion", "clothes" -> Color(0xFF472536) // Deep dusty rose
+            "beauty", "skincare", "makeup" -> Color(0xFF3C2346)   // Deep plum mauve
+            "shopping" -> Color(0xFF44321D)      // Deep warm sandal
+            "groceries" -> Color(0xFF293823)     // Deep olive sage
+            "transport", "travel" -> Color(0xFF1F3447) // Deep slate blue
+            "bills" -> Color(0xFF43331A)         // Deep ochre amber
+            "entertainment" -> Color(0xFF372642) // Deep berry lavender
+            "health" -> Color(0xFF1C3B38)        // Deep teal mint
+            "transfer" -> Color(0xFF3E3126)      // Deep taupe
+            "salary" -> Color(0xFF1B3A2C)        // Deep emerald
+            "refund" -> Color(0xFF1A3A3A)        // Deep teal
+            "cashback" -> Color(0xFF453B19)      // Deep warm gold
+            else -> Color(0xFF473728)            // Default Pale Brown card
         }
     }
 

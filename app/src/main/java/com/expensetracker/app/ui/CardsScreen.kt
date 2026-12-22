@@ -565,12 +565,13 @@ private fun CardTransactionsDialog(
                         val brand = ExpenseVisuals.detectBrand(tx.merchant, tx.sourceApp)
                         val categoryColor = ExpenseVisuals.categoryColor(tx.category)
                         val accentColor = brand?.accentColor ?: categoryColor
+                        val rowBg = brand?.badgeBg ?: ExpenseVisuals.categorySurfaceColor(tx.category)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(FintechColors.SurfaceElevated)
-                                .border(0.8.dp, accentColor.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
+                                .background(rowBg)
+                                .border(0.8.dp, accentColor.copy(alpha = 0.55f), RoundedCornerShape(12.dp))
                                 .clickable { onEditTransaction(tx) }
                                 .padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,

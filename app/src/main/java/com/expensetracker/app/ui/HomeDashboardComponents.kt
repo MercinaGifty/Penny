@@ -185,7 +185,7 @@ fun CardTypeFilterBar(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(FintechColors.PalePeach)
+            .background(FintechColors.SurfaceCard)
             .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(16.dp))
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -197,7 +197,7 @@ fun CardTypeFilterBar(
                     .weight(1f)
                     .clip(RoundedCornerShape(12.dp))
                     .background(
-                        if (selected) FintechColors.BackgroundTop
+                        if (selected) FintechColors.PalePeach
                         else Color.Transparent
                     )
                     .clickable { onFilterSelected(filter) }
@@ -207,7 +207,7 @@ fun CardTypeFilterBar(
                 Text(
                     text = filter.label,
                     style = MaterialTheme.typography.labelLarge,
-                    color = if (selected) FintechColors.PalePeach else FintechColors.TextOnPeach,
+                    color = if (selected) FintechColors.TextOnPeach else FintechColors.TextSecondary,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
                 )
             }
