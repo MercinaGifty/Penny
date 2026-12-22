@@ -185,7 +185,7 @@ fun CardTypeFilterBar(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(FintechColors.SurfaceCard)
+            .background(FintechColors.PalePeach)
             .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(16.dp))
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -197,13 +197,8 @@ fun CardTypeFilterBar(
                     .weight(1f)
                     .clip(RoundedCornerShape(12.dp))
                     .background(
-                        if (selected) {
-                            Brush.horizontalGradient(
-                                listOf(FintechColors.SurfaceLightest, FintechColors.SurfaceInnerLight)
-                            )
-                        } else {
-                            Brush.horizontalGradient(listOf(Color.Transparent, Color.Transparent))
-                        }
+                        if (selected) FintechColors.BackgroundTop
+                        else Color.Transparent
                     )
                     .clickable { onFilterSelected(filter) }
                     .padding(vertical = 10.dp),
@@ -212,7 +207,7 @@ fun CardTypeFilterBar(
                 Text(
                     text = filter.label,
                     style = MaterialTheme.typography.labelLarge,
-                    color = if (selected) FintechColors.IconOnLight else FintechColors.TextSecondary,
+                    color = if (selected) FintechColors.PalePeach else FintechColors.TextOnPeach,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
                 )
             }
@@ -665,10 +660,10 @@ private fun QuickActionTile(
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(FintechColors.SurfaceCard)
+            .background(FintechColors.PalePeach)
             .border(
-                width = 1.dp,
-                color = if (highlighted) FintechColors.BorderAccent else FintechColors.BorderSubtle,
+                width = if (highlighted) 1.5.dp else 1.dp,
+                color = FintechColors.BorderSubtle,
                 shape = RoundedCornerShape(18.dp)
             )
             .clickable(onClick = onClick)
@@ -676,28 +671,26 @@ private fun QuickActionTile(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        // Space between the black icon and outer box edge stays the same Pale Peach color.
         Box(
             modifier = Modifier
                 .size(40.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(
-                    if (highlighted) FintechColors.SurfaceLightest
-                    else FintechColors.SurfaceInnerLight
-                )
-                .border(1.dp, FintechColors.BorderAccent, RoundedCornerShape(12.dp)),
+                .background(FintechColors.PalePeach),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = label,
                 tint = FintechColors.IconOnLight,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(22.dp)
             )
         }
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
-            color = FintechColors.TextPrimary,
+            color = FintechColors.TextOnPeach,
+            fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -724,7 +717,7 @@ fun CardsOverviewSection(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(22.dp))
-            .background(FintechColors.SurfaceCard)
+            .background(FintechColors.PalePeach)
             .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(22.dp))
             .padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -738,13 +731,13 @@ fun CardsOverviewSection(
                 Text(
                     text = "Cards Overview",
                     style = MaterialTheme.typography.titleMedium,
-                    color = FintechColors.TextPrimary,
+                    color = FintechColors.TextOnPeach,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = filterScopeLabel,
                     style = MaterialTheme.typography.bodySmall,
-                    color = FintechColors.TextSecondary
+                    color = FintechColors.TextOnPeachMuted
                 )
             }
 
@@ -752,12 +745,12 @@ fun CardsOverviewSection(
                 val isIncrease = percentChange > 0.0
                 val isFlat = percentChange == 0.0
                 val badgeBg = when {
-                    isFlat -> FintechColors.SurfaceElevated
+                    isFlat -> FintechColors.BackgroundTop.copy(alpha = 0.14f)
                     isIncrease -> FintechColors.NegativeBg
                     else -> FintechColors.PositiveBg
                 }
                 val badgeFg = when {
-                    isFlat -> FintechColors.TextSecondary
+                    isFlat -> FintechColors.TextOnPeach
                     isIncrease -> FintechColors.Negative
                     else -> FintechColors.Positive
                 }
@@ -776,13 +769,13 @@ fun CardsOverviewSection(
                 }
             } else {
                 Surface(
-                    color = FintechColors.SurfaceElevated,
+                    color = FintechColors.BackgroundTop.copy(alpha = 0.12f),
                     shape = RoundedCornerShape(999.dp)
                 ) {
                     Text(
                         text = "No prior mo data",
                         style = MaterialTheme.typography.labelSmall,
-                        color = FintechColors.TextSecondary,
+                        color = FintechColors.TextOnPeach,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                     )
                 }
@@ -793,17 +786,17 @@ fun CardsOverviewSection(
             Text(
                 text = "Total Spent this month",
                 style = MaterialTheme.typography.bodySmall,
-                color = FintechColors.TextSecondary
+                color = FintechColors.TextOnPeachMuted
             )
             Text(
                 text = formatCurrency(totalSpentThisMonth),
                 style = MaterialTheme.typography.headlineSmall,
-                color = FintechColors.TextPrimary,
+                color = FintechColors.TextOnPeach,
                 fontWeight = FontWeight.Bold
             )
         }
 
-        HorizontalDivider(color = FintechColors.BorderSubtle)
+        HorizontalDivider(color = FintechColors.TextOnPeach.copy(alpha = 0.18f))
 
         if (cardSummaries.isEmpty()) {
             Row(
@@ -814,13 +807,13 @@ fun CardsOverviewSection(
                 Text(
                     text = "Register a card to track per-card progress.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = FintechColors.TextSecondary,
+                    color = FintechColors.TextOnPeachMuted,
                     modifier = Modifier.weight(1f)
                 )
                 Text(
                     text = "+ Add",
                     style = MaterialTheme.typography.labelLarge,
-                    color = FintechColors.VioletBright,
+                    color = FintechColors.TextOnPeach,
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
                         .clickable(onClick = onAddCard)
@@ -841,7 +834,7 @@ fun CardsOverviewSection(
         }
 
         if (unassignedSpentThisMonth > 0.0) {
-            HorizontalDivider(color = FintechColors.BorderSubtle.copy(alpha = 0.7f))
+            HorizontalDivider(color = FintechColors.TextOnPeach.copy(alpha = 0.18f))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -850,12 +843,12 @@ fun CardsOverviewSection(
                 Text(
                     text = "Unlinked / general debits",
                     style = MaterialTheme.typography.bodySmall,
-                    color = FintechColors.TextSecondary
+                    color = FintechColors.TextOnPeachMuted
                 )
                 Text(
                     text = formatCurrency(unassignedSpentThisMonth),
                     style = MaterialTheme.typography.labelLarge,
-                    color = FintechColors.TextPrimary
+                    color = FintechColors.TextOnPeach
                 )
             }
         }
@@ -915,34 +908,34 @@ private fun CardSpendingProgressRow(
                     Text(
                         text = card.shortLabel(),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = FintechColors.TextPrimary,
-                        fontWeight = FontWeight.Medium,
+                        color = FintechColors.TextOnPeach,
+                        fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
                         text = "$typeText • $subLabel",
                         style = MaterialTheme.typography.labelSmall,
-                        color = FintechColors.TextSecondary
+                        color = FintechColors.TextOnPeachMuted
                     )
                 }
             }
             Text(
                 text = formatCurrency(summary.spentThisMonth),
                 style = MaterialTheme.typography.labelLarge,
-                color = FintechColors.TextPrimary,
-                fontWeight = FontWeight.SemiBold
+                color = FintechColors.TextOnPeach,
+                fontWeight = FontWeight.Bold
             )
         }
 
         LinearProgressIndicator(
             progress = { progress },
             color = if (limit != null && summary.spentThisMonth > limit) {
-                FintechColors.Negative
+                Color(0xFF9F1239)
             } else {
-                FintechColors.VioletBright
+                FintechColors.BackgroundTop
             },
-            trackColor = FintechColors.SurfaceElevated,
+            trackColor = FintechColors.PalePeachTrack,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(7.dp)

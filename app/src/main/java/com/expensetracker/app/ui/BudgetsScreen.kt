@@ -319,12 +319,8 @@ private fun OverallBudgetSummaryCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(22.dp))
-            .background(
-                Brush.linearGradient(
-                    listOf(FintechColors.PurpleDeep.copy(alpha = 0.65f), FintechColors.SurfaceCard)
-                )
-            )
-            .border(1.dp, FintechColors.BorderAccent.copy(alpha = 0.6f), RoundedCornerShape(22.dp))
+            .background(FintechColors.PalePeach)
+            .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(22.dp))
             .padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -336,7 +332,7 @@ private fun OverallBudgetSummaryCard(
             Text(
                 text = "Overall Budget",
                 style = MaterialTheme.typography.titleMedium,
-                color = FintechColors.TextPrimary,
+                color = FintechColors.TextOnPeach,
                 fontWeight = FontWeight.Bold
             )
             Surface(
@@ -370,24 +366,24 @@ private fun OverallBudgetSummaryCard(
             Text(
                 text = formatCurrency(totalSpent),
                 style = MaterialTheme.typography.headlineSmall,
-                color = FintechColors.TextPrimary,
+                color = FintechColors.TextOnPeach,
                 fontWeight = FontWeight.Bold
             )
             Text(
                 text = "of ${formatCurrency(totalBudgeted)}",
                 style = MaterialTheme.typography.bodyMedium,
-                color = FintechColors.TextSecondary
+                color = FintechColors.TextOnPeachMuted
             )
         }
 
         LinearProgressIndicator(
             progress = { progress },
             color = when {
-                isOver -> FintechColors.Negative
-                isNear -> FintechColors.Warning
-                else -> FintechColors.VioletBright
+                isOver -> Color(0xFF9F1239)
+                isNear -> Color(0xFF92400E)
+                else -> FintechColors.BackgroundTop
             },
-            trackColor = FintechColors.SurfaceElevated,
+            trackColor = FintechColors.PalePeachTrack,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(8.dp)
@@ -420,7 +416,7 @@ private fun BudgetCategoryCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(FintechColors.SurfaceCard)
+            .background(FintechColors.PalePeach)
             .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(20.dp))
             .clickable(onClick = onClick)
             .padding(16.dp),
@@ -445,7 +441,7 @@ private fun BudgetCategoryCard(
                 Text(
                     text = budget.category,
                     style = MaterialTheme.typography.titleMedium,
-                    color = FintechColors.TextPrimary,
+                    color = FintechColors.TextOnPeach,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -469,20 +465,24 @@ private fun BudgetCategoryCard(
             Text(
                 text = "${formatCurrency(spent)} spent",
                 style = MaterialTheme.typography.bodyMedium,
-                color = FintechColors.TextPrimary,
+                color = FintechColors.TextOnPeach,
                 fontWeight = FontWeight.SemiBold
             )
             Text(
                 text = "Limit ${formatCurrency(budget.monthlyLimit)}",
                 style = MaterialTheme.typography.bodySmall,
-                color = FintechColors.TextSecondary
+                color = FintechColors.TextOnPeachMuted
             )
         }
 
         LinearProgressIndicator(
             progress = { progress },
-            color = badgeFg,
-            trackColor = FintechColors.SurfaceElevated,
+            color = when {
+                isOver -> Color(0xFF9F1239)
+                isNear -> Color(0xFF92400E)
+                else -> FintechColors.BackgroundTop
+            },
+            trackColor = FintechColors.PalePeachTrack,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(7.dp)
@@ -496,7 +496,7 @@ private fun BudgetCategoryCard(
                 "${formatCurrency(remaining)} remaining • Tap to adjust"
             },
             style = MaterialTheme.typography.labelSmall,
-            color = if (isOver) FintechColors.Negative else FintechColors.TextSecondary
+            color = if (isOver) Color(0xFF9F1239) else FintechColors.TextOnPeachMuted
         )
     }
 }

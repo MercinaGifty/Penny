@@ -297,20 +297,20 @@ private fun CardsMiniStat(
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(FintechColors.SurfaceCard)
+            .background(FintechColors.PalePeach)
             .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(18.dp))
             .padding(14.dp)
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
-            color = FintechColors.TextSecondary
+            color = FintechColors.TextOnPeachMuted
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = value,
             style = MaterialTheme.typography.titleMedium,
-            color = FintechColors.TextPrimary,
+            color = FintechColors.TextOnPeach,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -342,7 +342,7 @@ private fun CardManagementItem(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(22.dp))
-            .background(FintechColors.SurfaceCard)
+            .background(FintechColors.PalePeach)
             .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(22.dp))
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -402,12 +402,12 @@ private fun CardManagementItem(
                     Text(
                         text = if (billsMode) "Current month spend" else "Spent this month",
                         style = MaterialTheme.typography.labelSmall,
-                        color = FintechColors.TextSecondary
+                        color = FintechColors.TextOnPeachMuted
                     )
                     Text(
                         text = formatCurrency(spentThisMonth),
                         style = MaterialTheme.typography.titleLarge,
-                        color = if (overLimit) FintechColors.Negative else FintechColors.TextPrimary,
+                        color = if (overLimit) Color(0xFF9F1239) else FintechColors.TextOnPeach,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -416,21 +416,21 @@ private fun CardManagementItem(
                         text = if (overLimit) "Over limit (${formatCurrency(limit)})"
                         else "of ${formatCurrency(limit)}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = if (overLimit) FintechColors.Negative else FintechColors.TextSecondary
+                        color = if (overLimit) Color(0xFF9F1239) else FintechColors.TextOnPeachMuted
                     )
                 } else {
                     Text(
                         text = "No limit set",
                         style = MaterialTheme.typography.bodySmall,
-                        color = FintechColors.TextMuted
+                        color = FintechColors.TextOnPeachMuted
                     )
                 }
             }
             if (limit != null && limit > 0.0) {
                 LinearProgressIndicator(
                     progress = { progress },
-                    color = if (overLimit) FintechColors.Negative else FintechColors.VioletBright,
-                    trackColor = FintechColors.SurfaceElevated,
+                    color = if (overLimit) Color(0xFF9F1239) else FintechColors.BackgroundTop,
+                    trackColor = FintechColors.PalePeachTrack,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(7.dp)
@@ -455,7 +455,7 @@ private fun CardManagementItem(
                 Text(
                     text = cycleText,
                     style = MaterialTheme.typography.bodySmall,
-                    color = FintechColors.TextSecondary,
+                    color = FintechColors.TextOnPeachMuted,
                     modifier = Modifier.weight(1f)
                 )
 
@@ -482,7 +482,7 @@ private fun CardManagementItem(
             }
         }
 
-        HorizontalDivider(color = FintechColors.BorderSubtle.copy(alpha = 0.7f))
+        HorizontalDivider(color = FintechColors.TextOnPeach.copy(alpha = 0.18f))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -495,7 +495,7 @@ private fun CardManagementItem(
             ) {
                 Text(
                     text = "History ($linkedTxCount)",
-                    color = FintechColors.TextPrimary,
+                    color = FintechColors.TextOnPeach,
                     maxLines = 1
                 )
             }
@@ -506,7 +506,8 @@ private fun CardManagementItem(
             ) {
                 Text(
                     text = "+ Expense",
-                    color = FintechColors.VioletBright,
+                    color = FintechColors.TextOnPeach,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1
                 )
             }
@@ -514,7 +515,7 @@ private fun CardManagementItem(
                 onClick = onEdit,
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
             ) {
-                Text("Edit", color = FintechColors.TextSecondary)
+                Text("Edit", color = FintechColors.TextOnPeachMuted)
             }
         }
     }

@@ -126,14 +126,14 @@ fun TransactionsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(FintechColors.SurfaceCard)
-                    .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(20.dp))
+                    .background(FintechColors.TxGreenSurface)
+                    .border(1.dp, FintechColors.TxGreenBorder, RoundedCornerShape(20.dp))
                     .padding(16.dp)
             ) {
                 Text(
                     text = "Net Balance",
                     style = MaterialTheme.typography.labelMedium,
-                    color = FintechColors.TextSecondary
+                    color = FintechColors.TxGreenAccent
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
@@ -316,8 +316,8 @@ private fun SummaryMetricCard(
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(FintechColors.SurfaceCard)
-            .border(1.dp, FintechColors.BorderSubtle, RoundedCornerShape(18.dp))
+            .background(FintechColors.TxGreenSurface)
+            .border(1.dp, FintechColors.TxGreenBorder, RoundedCornerShape(18.dp))
             .padding(14.dp)
     ) {
         Text(
@@ -355,8 +355,8 @@ private fun TransactionRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(FintechColors.SurfaceCard)
-            .border(1.dp, accentColor.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
+            .background(FintechColors.TxGreenSurface)
+            .border(1.dp, accentColor.copy(alpha = 0.65f), RoundedCornerShape(18.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
