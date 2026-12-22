@@ -1,3 +1,4 @@
+
 # Penny (Native Android Expense Tracker)
 
 A **local-first, privacy-hardened** personal Expense Tracker built with **Kotlin**, **Jetpack Compose (Material 3)**, **Room + SQLCipher**, and **Android NotificationListenerService**.
@@ -108,3 +109,4 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
    Output APK: `app\build\outputs\apk\release\app-release.apk`
 
 Never commit `keystore.properties`, `*.jks`, `*.keystore`, `local.properties`, or `*.apk` files.
+
