@@ -94,19 +94,15 @@ fun DashboardHeader(
                 modifier = Modifier
                     .size(42.dp)
                     .clip(CircleShape)
-                    .background(
-                        Brush.linearGradient(
-                            listOf(FintechColors.VioletPrimary, FintechColors.IndigoAccent)
-                        )
-                    )
-                    .border(1.dp, Color.White.copy(alpha = 0.25f), CircleShape)
+                    .background(FintechColors.SurfaceLightest)
+                    .border(1.dp, FintechColors.BorderAccent, CircleShape)
                     .clickable(onClick = onProfileClick),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_person),
                     contentDescription = "Profile",
-                    tint = Color.White,
+                    tint = FintechColors.IconOnLight,
                     modifier = Modifier.size(22.dp)
                 )
             }
@@ -129,15 +125,15 @@ fun DashboardHeader(
             modifier = Modifier
                 .size(42.dp)
                 .clip(CircleShape)
-                .background(FintechColors.SurfaceCard)
-                .border(1.dp, FintechColors.BorderSubtle, CircleShape)
+                .background(FintechColors.SurfaceLightest)
+                .border(1.dp, FintechColors.BorderAccent, CircleShape)
                 .clickable(onClick = onNotificationClick),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_notifications),
                 contentDescription = "Notification Access",
-                tint = FintechColors.TextPrimary,
+                tint = FintechColors.IconOnLight,
                 modifier = Modifier.size(20.dp)
             )
             // Reflects actual NotificationListenerService access status.
@@ -203,7 +199,7 @@ fun CardTypeFilterBar(
                     .background(
                         if (selected) {
                             Brush.horizontalGradient(
-                                listOf(FintechColors.VioletPrimary, FintechColors.IndigoAccent)
+                                listOf(FintechColors.SurfaceLightest, FintechColors.SurfaceInnerLight)
                             )
                         } else {
                             Brush.horizontalGradient(listOf(Color.Transparent, Color.Transparent))
@@ -216,7 +212,7 @@ fun CardTypeFilterBar(
                 Text(
                     text = filter.label,
                     style = MaterialTheme.typography.labelLarge,
-                    color = if (selected) Color.White else FintechColors.TextSecondary,
+                    color = if (selected) FintechColors.IconOnLight else FintechColors.TextSecondary,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
                 )
             }
@@ -576,13 +572,13 @@ fun EmptyCardsState(
                 modifier = Modifier
                     .size(52.dp)
                     .clip(CircleShape)
-                    .background(FintechColors.VioletPrimary.copy(alpha = 0.2f)),
+                    .background(FintechColors.SurfaceLightest),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_add_card),
                     contentDescription = null,
-                    tint = FintechColors.VioletBright,
+                    tint = FintechColors.IconOnLight,
                     modifier = Modifier.size(26.dp)
                 )
             }
@@ -601,14 +597,15 @@ fun EmptyCardsState(
             Button(
                 onClick = onAddCard,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = FintechColors.VioletPrimary,
-                    contentColor = Color.White
+                    containerColor = FintechColors.SurfaceLightest,
+                    contentColor = FintechColors.IconOnLight
                 ),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_plus),
                     contentDescription = null,
+                    tint = FintechColors.IconOnLight,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
@@ -684,22 +681,16 @@ private fun QuickActionTile(
                 .size(40.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .background(
-                    if (highlighted) {
-                        Brush.linearGradient(
-                            listOf(FintechColors.VioletPrimary, FintechColors.IndigoAccent)
-                        )
-                    } else {
-                        Brush.linearGradient(
-                            listOf(FintechColors.SurfaceElevated, FintechColors.SurfaceElevated)
-                        )
-                    }
-                ),
+                    if (highlighted) FintechColors.SurfaceLightest
+                    else FintechColors.SurfaceInnerLight
+                )
+                .border(1.dp, FintechColors.BorderAccent, RoundedCornerShape(12.dp)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = label,
-                tint = if (highlighted) Color.White else FintechColors.VioletBright,
+                tint = FintechColors.IconOnLight,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -993,7 +984,7 @@ fun FintechBottomNavBar(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(
-                                    if (selected) FintechColors.VioletPrimary.copy(alpha = 0.22f)
+                                    if (selected) FintechColors.SurfaceLightest
                                     else Color.Transparent
                                 )
                                 .padding(horizontal = 12.dp, vertical = 4.dp),
@@ -1002,7 +993,7 @@ fun FintechBottomNavBar(
                             Icon(
                                 painter = painterResource(tab.iconRes),
                                 contentDescription = tab.label,
-                                tint = if (selected) FintechColors.VioletBright else FintechColors.TextMuted,
+                                tint = if (selected) FintechColors.IconOnLight else FintechColors.SurfaceInnerLight,
                                 modifier = Modifier.size(20.dp)
                             )
                         }

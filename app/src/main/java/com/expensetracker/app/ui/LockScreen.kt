@@ -54,18 +54,14 @@ fun LockScreen(
                 modifier = Modifier
                     .size(76.dp)
                     .clip(CircleShape)
-                    .background(
-                        Brush.linearGradient(
-                            listOf(FintechColors.VioletPrimary, FintechColors.IndigoAccent)
-                        )
-                    )
-                    .border(1.dp, Color.White.copy(alpha = 0.25f), CircleShape),
+                    .background(FintechColors.SurfaceLightest)
+                    .border(1.5.dp, FintechColors.BorderAccent, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_lock),
                     contentDescription = "App Locked",
-                    tint = Color.White,
+                    tint = FintechColors.IconOnLight,
                     modifier = Modifier.size(34.dp)
                 )
             }
@@ -98,8 +94,8 @@ fun LockScreen(
             Button(
                 onClick = onUnlockClick,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = FintechColors.VioletPrimary,
-                    contentColor = Color.White
+                    containerColor = FintechColors.SurfaceLightest,
+                    contentColor = FintechColors.IconOnLight
                 ),
                 shape = RoundedCornerShape(14.dp)
             ) {

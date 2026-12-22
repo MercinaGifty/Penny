@@ -10,29 +10,44 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+/**
+ * Monochromatic Pale Brown layered dark theme:
+ * - Outer background: #35291E (deep espresso)
+ * - Box surface:      #4A3929 / #564330 (walnut) with #775D42 / #987654 outlines
+ * - Inner surface:    #775D42 -> #B0906F -> #C2A990
+ * - Lightest accent:  #D4C3B1 (secondary highlights & icon badge backgrounds)
+ * - Icons on light:   #14100C (crisp black)
+ */
 object FintechColors {
-    val BackgroundTop = Color(0xFF0B1024)
-    val BackgroundBottom = Color(0xFF060913)
-    val SurfaceCard = Color(0xFF121A33)
-    val SurfaceElevated = Color(0xFF182242)
-    val SurfaceNav = Color(0xFF0B1124)
-    val BorderSubtle = Color(0xFF25325B)
-    val BorderAccent = Color(0xFF5B3FA8)
+    val BackgroundTop = Color(0xFF35291E)
+    val BackgroundBottom = Color(0xFF261D15)
+    val SurfaceCard = Color(0xFF473728)
+    val SurfaceElevated = Color(0xFF564330)
+    val SurfaceInner = Color(0xFF775D42)
+    val SurfaceInnerLight = Color(0xFFC2A990)
+    val SurfaceLightest = Color(0xFFD4C3B1)
+    val SurfaceNav = Color(0xFF2C2218)
 
-    val VioletPrimary = Color(0xFF8B5CF6)
-    val VioletBright = Color(0xFFA78BFA)
-    val PurpleDeep = Color(0xFF5B21B6)
-    val IndigoAccent = Color(0xFF6366F1)
+    val BorderSubtle = Color(0xFF775D42)
+    val BorderAccent = Color(0xFFB0906F)
 
-    val TextPrimary = Color(0xFFF8FAFC)
-    val TextSecondary = Color(0xFF94A3B8)
-    val TextMuted = Color(0xFF64748B)
+    // Mapped accent tokens so every screen shares the Pale Brown theme consistently.
+    val VioletPrimary = Color(0xFF987654)   // Pale Brown primary action
+    val VioletBright = Color(0xFFD4C3B1)    // Light Linen secondary/highlight
+    val PurpleDeep = Color(0xFF564330)      // Dark Walnut container
+    val IndigoAccent = Color(0xFF775D42)    // Warm Umber secondary gradient
 
-    val Positive = Color(0xFF34D399)
-    val PositiveBg = Color(0xFF064E3B)
-    val Negative = Color(0xFFF87171)
-    val NegativeBg = Color(0xFF450A0A)
-    val Warning = Color(0xFFFBBF24)
+    val IconOnLight = Color(0xFF14100C)     // Crisp black icon on light inner boxes
+
+    val TextPrimary = Color(0xFFF6F1EB)     // Warm off-white for readability on dark brown
+    val TextSecondary = Color(0xFFD4C3B1)   // Exact lightest palette swatch (#D4C3B1)
+    val TextMuted = Color(0xFFB0906F)       // Soft caramel muted text
+
+    val Positive = Color(0xFF6EE7B7)
+    val PositiveBg = Color(0xFF1B3A2C)
+    val Negative = Color(0xFFFCA5A5)
+    val NegativeBg = Color(0xFF4A201E)
+    val Warning = Color(0xFFFCD34D)
 
     // Curated distinct fintech card gradients so every bank/account stands out clearly.
     val CardGradients: List<List<Color>> = listOf(
@@ -78,14 +93,16 @@ object FintechColors {
     }
 }
 
-private val FintechDarkColorScheme = darkColorScheme(
-    primary = FintechColors.VioletBright,
-    onPrimary = Color(0xFF130829),
-    primaryContainer = FintechColors.PurpleDeep,
+private val PaleBrownColorScheme = darkColorScheme(
+    primary = FintechColors.SurfaceLightest,       // #D4C3B1 highlights & chips
+    onPrimary = FintechColors.IconOnLight,         // Crisp dark text/icon on light buttons
+    primaryContainer = FintechColors.SurfaceInner, // #775D42
     onPrimaryContainer = FintechColors.TextPrimary,
-    secondary = FintechColors.IndigoAccent,
-    onSecondary = Color.White,
-    background = FintechColors.BackgroundBottom,
+    secondary = FintechColors.VioletPrimary,       // #987654
+    onSecondary = FintechColors.TextPrimary,
+    secondaryContainer = FintechColors.SurfaceLightest,
+    onSecondaryContainer = FintechColors.IconOnLight,
+    background = FintechColors.BackgroundTop,
     onBackground = FintechColors.TextPrimary,
     surface = FintechColors.SurfaceCard,
     onSurface = FintechColors.TextPrimary,
@@ -93,10 +110,10 @@ private val FintechDarkColorScheme = darkColorScheme(
     onSurfaceVariant = FintechColors.TextSecondary,
     outline = FintechColors.BorderSubtle,
     error = FintechColors.Negative,
-    onError = Color.White
+    onError = Color(0xFF2B0A09)
 )
 
-private val FintechTypography = Typography(
+private val PaleBrownTypography = Typography(
     headlineMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Bold,
@@ -167,8 +184,8 @@ fun ExpenseTrackerTheme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = FintechDarkColorScheme,
-        typography = FintechTypography,
+        colorScheme = PaleBrownColorScheme,
+        typography = PaleBrownTypography,
         content = content
     )
 }

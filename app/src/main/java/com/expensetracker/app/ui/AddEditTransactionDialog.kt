@@ -243,8 +243,8 @@ fun AddEditTransactionDialog(
         confirmButton = {
             Button(
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = FintechColors.VioletPrimary,
-                    contentColor = Color.White
+                    containerColor = FintechColors.SurfaceLightest,
+                    contentColor = FintechColors.IconOnLight
                 ),
                 onClick = {
                     val amount = amountText.toDoubleOrNull()

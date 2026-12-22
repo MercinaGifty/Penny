@@ -177,8 +177,8 @@ fun CardsScreen(
                 Button(
                     onClick = onAddCard,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = FintechColors.VioletPrimary,
-                        contentColor = Color.White
+                        containerColor = FintechColors.SurfaceLightest,
+                        contentColor = FintechColors.IconOnLight
                     ),
                     shape = RoundedCornerShape(12.dp),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
@@ -186,6 +186,7 @@ fun CardsScreen(
                     Icon(
                         painter = painterResource(R.drawable.ic_plus),
                         contentDescription = null,
+                        tint = FintechColors.IconOnLight,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.size(4.dp))
@@ -598,8 +599,8 @@ private fun CardTransactionsDialog(
         confirmButton = {
             Button(
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = FintechColors.VioletPrimary,
-                    contentColor = Color.White
+                    containerColor = FintechColors.SurfaceLightest,
+                    contentColor = FintechColors.IconOnLight
                 ),
                 onClick = onAddExpense
             ) {

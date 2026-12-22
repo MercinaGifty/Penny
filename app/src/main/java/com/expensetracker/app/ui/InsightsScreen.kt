@@ -227,13 +227,13 @@ fun InsightsScreen(
                             modifier = Modifier
                                 .size(48.dp)
                                 .clip(CircleShape)
-                                .background(FintechColors.VioletPrimary.copy(alpha = 0.2f)),
+                                .background(FintechColors.SurfaceLightest),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_insights),
                                 contentDescription = null,
-                                tint = FintechColors.VioletBright,
+                                tint = FintechColors.IconOnLight,
                                 modifier = Modifier.size(24.dp)
                             )
                         }

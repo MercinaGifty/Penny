@@ -375,13 +375,14 @@ private fun ExpenseTrackerApp(
                             editingTransaction = null
                             showTransactionDialog = true
                         },
-                        containerColor = FintechColors.VioletPrimary,
-                        contentColor = Color.White,
+                        containerColor = FintechColors.SurfaceLightest,
+                        contentColor = FintechColors.IconOnLight,
                         text = { Text("Add") },
                         icon = {
                             Icon(
                                 painter = painterResource(R.drawable.ic_plus),
                                 contentDescription = null,
+                                tint = FintechColors.IconOnLight,
                                 modifier = Modifier.size(20.dp)
                             )
                         }

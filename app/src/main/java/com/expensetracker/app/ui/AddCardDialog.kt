@@ -297,8 +297,8 @@ fun AddEditCardDialog(
         confirmButton = {
             Button(
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = FintechColors.VioletPrimary,
-                    contentColor = Color.White
+                    containerColor = FintechColors.SurfaceLightest,
+                    contentColor = FintechColors.IconOnLight
                 ),
                 onClick = {
                     val trimmedBank = bankName.trim()
