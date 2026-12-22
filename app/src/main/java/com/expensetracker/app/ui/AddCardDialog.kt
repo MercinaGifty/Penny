@@ -72,6 +72,7 @@ fun AddEditCardDialog(
         )
     }
     var colorStyle by remember(initial) { mutableIntStateOf(initial?.colorStyle ?: 0) }
+    var userPickedColor by remember(initial) { mutableStateOf(initial != null) }
     var statementDayText by remember(initial) {
         mutableStateOf(initial?.statementDay?.toString() ?: "")
     }
@@ -111,6 +112,9 @@ fun AddEditCardDialog(
                     onValueChange = {
                         bankName = it
                         bankError = null
+                        if (!userPickedColor && it.isNotBlank()) {
+                            colorStyle = FintechColors.suggestedColorForBank(it)
+                        }
                     },
                     label = { Text(if (isUpi) "App / Bank name" else "Bank name") },
                     placeholder = { Text(if (isUpi) "e.g. Google Pay, PhonePe, SBI" else "e.g. HDFC Bank") },
@@ -250,25 +254,34 @@ fun AddEditCardDialog(
                     }
                 }
 
+                val selectedName = FintechColors.CardGradientNames.getOrElse(
+                    colorStyle.mod(FintechColors.CardGradientNames.size)
+                ) { "Custom" }
                 Text(
-                    text = "Card theme",
+                    text = "Card color • $selectedName",
                     style = MaterialTheme.typography.labelLarge,
                     color = FintechColors.TextSecondary
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                     FintechColors.CardGradients.forEachIndexed { index, colors ->
                         val selected = colorStyle == index
                         Box(
                             modifier = Modifier
-                                .size(34.dp)
+                                .size(38.dp)
                                 .clip(CircleShape)
                                 .background(Brush.linearGradient(colors))
                                 .border(
-                                    width = if (selected) 2.5.dp else 1.dp,
+                                    width = if (selected) 3.dp else 1.dp,
                                     color = if (selected) Color.White else FintechColors.BorderSubtle,
                                     shape = CircleShape
                                 )
-                                .clickable { colorStyle = index }
+                                .clickable {
+                                    colorStyle = index
+                                    userPickedColor = true
+                                }
                         )
                     }
                 }

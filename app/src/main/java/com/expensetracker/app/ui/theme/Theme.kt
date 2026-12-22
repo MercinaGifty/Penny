@@ -34,13 +34,48 @@ object FintechColors {
     val NegativeBg = Color(0xFF450A0A)
     val Warning = Color(0xFFFBBF24)
 
-    // Curated purple/violet payment card gradients (selectable per card).
+    // Curated distinct fintech card gradients so every bank/account stands out clearly.
     val CardGradients: List<List<Color>> = listOf(
-        listOf(Color(0xFF7C3AED), Color(0xFF4C1D95), Color(0xFF1E1B4B)), // Violet Dusk
-        listOf(Color(0xFFA855F7), Color(0xFF6D28D9), Color(0xFF2E1065)), // Royal Orchid
-        listOf(Color(0xFF6366F1), Color(0xFF4338CA), Color(0xFF1E1B4B)), // Electric Indigo
-        listOf(Color(0xFF8B5CF6), Color(0xFF5B21B6), Color(0xFF0F172A))  // Midnight Plum
+        listOf(Color(0xFF7C3AED), Color(0xFF4C1D95), Color(0xFF1E1B4B)), // 0: Violet (PhonePe)
+        listOf(Color(0xFFE11D48), Color(0xFF9F1239), Color(0xFF4C0519)), // 1: Ruby (Axis / Kotak)
+        listOf(Color(0xFF10B981), Color(0xFF047857), Color(0xFF064E3B)), // 2: Emerald (Google Pay)
+        listOf(Color(0xFFF59E0B), Color(0xFFB45309), Color(0xFF451A03)), // 3: Gold (IndusInd / PNB)
+        listOf(Color(0xFF06B6D4), Color(0xFF0369A1), Color(0xFF0C4A6E)), // 4: Cyan (SBI / Paytm)
+        listOf(Color(0xFF3B82F6), Color(0xFF1D4ED8), Color(0xFF0F172A)), // 5: Royal Blue (HDFC / Amex)
+        listOf(Color(0xFF52525B), Color(0xFF27272A), Color(0xFF09090B)), // 6: Charcoal (CRED / Metal)
+        listOf(Color(0xFFF97316), Color(0xFFC2410C), Color(0xFF431407))  // 7: Coral Orange (ICICI / BoB)
     )
+
+    val CardGradientNames: List<String> = listOf(
+        "Violet",
+        "Ruby",
+        "Emerald",
+        "Gold",
+        "Cyan",
+        "Blue",
+        "Charcoal",
+        "Orange"
+    )
+
+    /**
+     * Suggests a distinct card color index based on bank/app name.
+     * Falls back to a deterministic hash so different banks get different colors automatically.
+     */
+    fun suggestedColorForBank(bankName: String): Int {
+        val text = bankName.trim().lowercase()
+        if (text.isEmpty()) return 0
+        return when {
+            text.contains("phonepe") || text.contains("phone pe") -> 0
+            text.contains("axis") || text.contains("kotak") || text.contains("airtel") || text.contains("idfc") -> 1
+            text.contains("google pay") || text.contains("gpay") || text.contains("googlepay") || text.contains("bhim") || text.contains("yes") -> 2
+            text.contains("pnb") || text.contains("punjab") || text.contains("indusind") || text.contains("gold") -> 3
+            text.contains("sbi") || text.contains("state bank") || text.contains("paytm") || text.contains("canara") || text.contains("union") -> 4
+            text.contains("hdfc") || text.contains("amex") || text.contains("american express") || text.contains("federal") -> 5
+            text.contains("cred") || text.contains("onecard") || text.contains("metal") || text.contains("black") -> 6
+            text.contains("icici") || text.contains("amazon") || text.contains("bob") || text.contains("baroda") || text.contains("rbl") -> 7
+            else -> text.hashCode().mod(CardGradients.size)
+        }
+    }
 }
 
 private val FintechDarkColorScheme = darkColorScheme(
