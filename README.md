@@ -1,4 +1,4 @@
-# Expense Tracker (Native Android)
+# Penny (Native Android Expense Tracker)
 
 A **local-first, privacy-hardened** personal Expense Tracker built with **Kotlin**, **Jetpack Compose (Material 3)**, **Room + SQLCipher**, and **Android NotificationListenerService**.
 

@@ -112,7 +112,7 @@ fun DashboardHeader(
             }
             Column {
                 Text(
-                    text = "Expense Tracker",
+                    text = "Penny",
                     style = MaterialTheme.typography.titleLarge,
                     color = FintechColors.TextPrimary,
                     fontWeight = FontWeight.Bold

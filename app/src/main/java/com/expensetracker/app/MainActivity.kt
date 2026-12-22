@@ -662,7 +662,7 @@ private fun ExpenseTrackerApp(
                                 "yyyyMMdd",
                                 java.util.Locale.US
                             ).format(java.util.Date())
-                            exportCsvLauncher.launch("expense_tracker_$stamp.csv")
+                            exportCsvLauncher.launch("penny_$stamp.csv")
                         }
                     ) {
                         Text("Export Transactions (CSV)", color = FintechColors.VioletBright)

@@ -71,7 +71,7 @@ fun LockScreen(
             }
 
             Text(
-                text = "Expense Tracker Locked",
+                text = "Penny Locked",
                 style = MaterialTheme.typography.headlineSmall,
                 color = FintechColors.TextPrimary,
                 fontWeight = FontWeight.Bold

@@ -69,7 +69,7 @@ object AppLockManager {
         )
 
         val promptInfo = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Unlock Expense Tracker")
+            .setTitle("Unlock Penny")
             .setSubtitle("Verify your identity to access financial data")
             .setAllowedAuthenticators(allowedAuthenticators())
             .build()

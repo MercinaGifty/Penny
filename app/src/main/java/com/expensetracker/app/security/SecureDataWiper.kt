@@ -6,7 +6,7 @@ import com.expensetracker.app.data.NotificationAllowlist
 import java.io.File
 
 /**
- * Permanently wipes all local Expense Tracker data using crypto-shredding:
+ * Permanently wipes all local Penny data using crypto-shredding:
  * 1. Closes the Room database instance.
  * 2. Deletes the SQLCipher database file and all SQLite sidecar/temp files.
  * 3. Destroys the Android Keystore master key and wrapped passphrase.
